@@ -23,7 +23,7 @@
           @foreach ($routes as $route)
       @if (!$route['is_dropdown'])
         <li class="nav-item">
-            <a href="{{route($route['route_name'])}}" class="nav-link {{ request()->is($route['route_active']) ? 'active' : '' }}">
+            <a href="{{route($route['route_name'])}}" class="nav-link {{ request()->routeIs($route['route_active']) ? 'active' : ''}}">
               <i class="nav-icon {{ $route['icon'] }}"></i>
               <p>
                 {{ $route['label'] }}
@@ -31,7 +31,7 @@
             </a>
           </li>
       @else
-          <li class="nav-item {{ request()->routeIs('master-data.*') ? 'menu-open' : '' }}">
+          <li class="nav-item {{ request()->routeIs($route['route_active']) ? 'menu-open' : ''}}">
             <a href="#" class="nav-link">
               <i class="nav-icon {{ $route['icon'] }}"></i>
               <p>

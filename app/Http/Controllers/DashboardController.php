@@ -47,37 +47,37 @@ class DashboardController extends Controller
         ,'produkTerlaris'));
     }
 
-    // public function pimpinan(){
-    //     $bulanIni = Carbon::now()->month;
-    //     $tahunIni = Carbon::now()->year;
+    public function pimpinan(){
+        $bulanIni = Carbon::now()->month;
+        $tahunIni = Carbon::now()->year;
 
-    //     $totalUsers = User::count();
-    //     $totalProduk = Product::count();
+        $totalUsers = User::count();
+        $totalProduk = Product::count();
 
-    //     $totalOrder = PengeluaranBarang::whereMonth('created_at', $bulanIni)
-    //     ->whereYear('created_at', $tahunIni)->count();
+        $totalOrder = PengeluaranBarang::whereMonth('created_at', $bulanIni)
+        ->whereYear('created_at', $tahunIni)->count();
 
-    //     $totalPendapatan = PengeluaranBarang::whereMonth('created_at', $bulanIni)
-    //     ->whereYear('created_at', $tahunIni)->sum('total_harga');
-    //     $totalPendapatan = "Rp. " . number_format($totalPendapatan);
+        $totalPendapatan = PengeluaranBarang::whereMonth('created_at', $bulanIni)
+        ->whereYear('created_at', $tahunIni)->sum('total_harga');
+        $totalPendapatan = "Rp. " . number_format($totalPendapatan);
 
-    //     $latestOrder = PengeluaranBarang::latest()->take(5)->get()->map(function($item){
-    //         $item->tanggal_transaksi = Carbon::parse($item->create_at)->locale('id')->translatedFormat('l, d-m-Y');
-    //         return $item;
-    //     });
-    //     // dd($latestOrder);
+        $latestOrder = PengeluaranBarang::latest()->take(5)->get()->map(function($item){
+            $item->tanggal_transaksi = Carbon::parse($item->create_at)->locale('id')->translatedFormat('l, d-m-Y');
+            return $item;
+        });
+        // dd($latestOrder);
 
-    //     $produkTerlaris = ItemPengeluaranBarang::select('nama_produk')
-    //     ->selectRaw('SUM(qty) as total_terjual')
-    //     ->whereMonth('created_at', $bulanIni)
-    //     ->whereYear('created_at', $tahunIni)
-    //     ->groupBy('nama_produk')
-    //     ->orderByDesc('total_terjual')
-    //     ->take(5)
-    //     ->get();
-    //     // dd($produkTerlaris);
+        $produkTerlaris = ItemPengeluaranBarang::select('nama_produk')
+        ->selectRaw('SUM(qty) as total_terjual')
+        ->whereMonth('created_at', $bulanIni)
+        ->whereYear('created_at', $tahunIni)
+        ->groupBy('nama_produk')
+        ->orderByDesc('total_terjual')
+        ->take(5)
+        ->get();
+        // dd($produkTerlaris);
 
-    //     return view('dashboardpimpinan.index', compact( 'totalUsers','totalProduk', 'totalOrder', 'totalPendapatan','latestOrder'
-    //     ,'produkTerlaris'));
-    // }
+        return view('dashboardpimpinan.index', compact( 'totalUsers','totalProduk', 'totalOrder', 'totalPendapatan','latestOrder'
+        ,'produkTerlaris'));
+    }
 }

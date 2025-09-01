@@ -61,7 +61,11 @@ class UserController extends Controller
         // error password
         if(!Hash::check($request->old_password, $user->password)) {
             toast()->error('Password lama tidak cocok');
-            return redirect()->route('dashboard');
+            
+                    if ($user->role === 'pimpinan') {
+                    return redirect()->route('dashboard-pimpinan');
+                }
+                return redirect()->route('dashboard');
         }
 
         $user->update([
@@ -69,6 +73,9 @@ class UserController extends Controller
             ]);
 
         toast()->success('Password berhasil diganti');
+        if ($user->role === 'pimpinan') {
+        return redirect()->route('dashboard-pimpinan');
+        }
         return redirect()->route('dashboard');
     }
 

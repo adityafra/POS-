@@ -42,7 +42,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <ul class="navbar-nav ml-auto">
       <div class="dropdown">
         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
-          {{ucwords(Auth::user()->name)}}
+          {{ucwords(Auth::user()->role)}}
         </button>
         <div class="dropdown-menu">
           <button type="button" class="btn" data-toggle="modal" data-target="#formGantiPassword">
@@ -99,12 +99,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
   <!-- Main Footer -->
   <footer class="main-footer">
-    <!-- To the right -->
-    <div class="float-right d-none d-sm-inline">
-      Anything you want
-    </div>
-    <!-- Default to the left -->
-    <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong> All rights reserved.
+    
   </footer>
 </div>
 <!-- ./wrapper -->

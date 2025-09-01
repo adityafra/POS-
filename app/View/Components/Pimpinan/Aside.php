@@ -18,8 +18,8 @@ class Aside extends Component
             [ // dashboard
                 'label' => 'Dashboard',
                 'icon' => 'fas fa-chart-line',
-                'route_name' => 'pimpinan.dashboard',
-                'route_active' => 'pimpinan.dashboard',
+                'route_name' => 'dashboard-pimpinan',
+                'route_active' => 'dashboard-pimpinan',
                 'is_dropdown' => false
             ],
             [ // Users (opsional, kalau pimpinan boleh lihat daftar user)
@@ -55,6 +55,6 @@ class Aside extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.pimpinan.aside');
+        return view('components.admin.aside');
     }
 }

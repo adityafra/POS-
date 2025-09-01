@@ -15,10 +15,9 @@ class UserAkses
      */
     public function handle(Request $request, Closure $next, $role): Response
     {
-        if(auth()->user()->role == $role){
+        if (strtolower(auth()->user()->role) == strtolower($role)) {
             return $next($request);
         }
         abort(403, 'Unauthorized');
-        // dd(auth()->user()->role);
     }
 }

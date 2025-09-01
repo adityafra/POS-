@@ -2,7 +2,7 @@
 @section('content_title', 'Dashboard')
 @section('content')
 <div class="row">
-    {{-- <x-dashboard-card type="bg-info" icon="fas fa-users" label="Total Users" value="{{$totalUsers}}"/> --}}
+    <x-dashboard-card type="bg-info" icon="fas fa-users" label="Total Users" value="{{$totalUsers}}"/>
     <x-dashboard-card type="bg-warning" icon="fas fa-suitcase" label="Total Produk" value="{{$totalProduk}}"/>
     <x-dashboard-card type="bg-success" icon="fas fa-shopping-bag" label="Total Order" value="{{$totalOrder}}"/>
     <x-dashboard-card type="bg-teal" icon="fas fa-dollar-sign" label="Total Pendapatan" value="{{$totalPendapatan}}"/>

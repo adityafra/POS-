@@ -16,18 +16,15 @@ Route::get('/', function () {
 
 Route::post('/login',[LoginController::class, 'handlelogin'])->name('login')->middleware('guest');
 
-Route::middleware(['auth','userAkses:pimpinan'])->prefix('pimpinan')->as('pimpinan.')->group(function(){
-    Route::get('/dashboard',[DashboardController::class, 'index'])->name('dashboard');
+Route::middleware(['auth'])->group(function(){
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-    
     Route::prefix('users')->as('users.')->controller(UserController::class)->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::post('/', 'store')->name('store');
-        Route::delete('/{id}/destroy', 'destroy')->name('destroy');
-        Route::post('/ganti-password', 'gantiPassword')->name('ganti-password');
-        Route::post('/reset-password', 'resetPassword')->name('reset-password');
-    });
-
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::delete('/{id}/destroy', 'destroy')->name('destroy');
+            Route::post('/ganti-password', 'gantiPassword')->name('ganti-password');
+            Route::post('/reset-password', 'resetPassword')->name('reset-password');
+        });
     Route::prefix('laporan')->as('laporan.')->group(function(){
         Route::prefix('penerimaan-barang')->as('penerimaan-barang.')->controller(PenerimaanBarangController::class)->group(function()
         {
@@ -42,22 +39,19 @@ Route::middleware(['auth','userAkses:pimpinan'])->prefix('pimpinan')->as('pimpin
     });
 });
 
+
+Route::middleware(['auth','userAkses:pimpinan'])->group(function(){
+    Route::get('/dashboard-pimpinan',[DashboardController::class, 'pimpinan'])->name('dashboard-pimpinan');
+    
+});
+
 Route::middleware(['auth','userAkses:admin'])->group(function(){
     Route::get('/dashboard',[DashboardController::class, 'index'])->name('dashboard');
-    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
     Route::prefix('get-data')->as('get-data.')->group(function(){
         Route::get('/produk',[ProductController::class, 'getData'])->name('produk');
         Route::get('cek-stok-produk',[ProductController::class, 'cekStok'])->name('cek-stok');
         Route::get('cek-harga-produk',[ProductController::class, 'cekHarga'])->name('cek-harga');
-    });
-
-    Route::prefix('users')->as('users.')->controller(UserController::class)->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::post('/', 'store')->name('store');
-        Route::delete('/{id}/destroy', 'destroy')->name('destroy');
-        Route::post('/ganti-password', 'gantiPassword')->name('ganti-password');
-        Route::post('/reset-password', 'resetPassword')->name('reset-password');
     });
 
     Route::prefix('master-data')->as('master-data.')->group(function(){
@@ -82,18 +76,5 @@ Route::middleware(['auth','userAkses:admin'])->group(function(){
     {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'store')->name('store');
-    });
-
-    Route::prefix('laporan')->as('laporan.')->group(function(){
-        Route::prefix('penerimaan-barang')->as('penerimaan-barang.')->controller(PenerimaanBarangController::class)->group(function()
-        {
-            Route::get('/laporan', 'laporan')->name('laporan');
-            Route::get('/laporan/{nomor_penerimaan}/detail','detaillaporan')->name('detail-laporan');
-        });
-        Route::prefix('pengeluaran-barang')->as('pengeluaran-barang.')->controller(PengeluaranBarangController::class)->group(function()
-        {
-            Route::get('/laporan', 'laporan')->name('laporan');
-            Route::get('/laporan/{nomor_pengeluaran}/detail','detaillaporan')->name('detail-laporan');
-        });
     });
 });

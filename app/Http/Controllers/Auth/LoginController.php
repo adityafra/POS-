@@ -25,10 +25,18 @@ class LoginController extends Controller
                 'email.email' => 'Email harus berupa alamat email yang valid',
                 'password.required' => 'Password harus diisi',
             ]);
-
+            
             if(Auth::attempt($credentials)){
                 $request->session()->regenerate();
-                return redirect()->intended('/dashboard');
+
+                $user = Auth::user();
+                if ($user->role === 'admin') {
+                    return redirect('/dashboard');
+                } elseif ($user->role === 'pimpinan') {
+                    return redirect('/dashboard-pimpinan');
+                }
+                // Jika role lain, bisa tambahkan else di sini
+                return redirect('/');
             }
 
             return back()->withErrors(['email'=> 'kredensial tidak tidak sesuai dengan data yang ada'])->onlyInput('email');
